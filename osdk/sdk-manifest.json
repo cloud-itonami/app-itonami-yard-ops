@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yard-ops-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYardOps",
+  "ontologySha256": "5aa3eeb7592554008276f72fd624ae5f260efe1510e8c10354a2ccfe1712624d",
+  "ontologyMetadataSha256": "0ac79b60510c2d9048afdda3de59ebfea427b41a5d746924e146e75bab183244",
+  "sdkTreeSha256": "54a0a905f51c2033485a0009e6dc67174b496e09b2a5128d77835a7e65105345",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8283a98a48ef36015d51dfb80a5344b11b8f795fb2e98f06af89b7adcf868a86"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7a8b74e33f9220155fd55e5b1dabe19fa7a93bcff5d36aa39dcc339cd07edfbb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "39425334e3b779872bcd355b2c6f9e9316dfc5078d38394f40baedf9ef5a79e6"
+    },
+    {
+      "path": "sdk/ontology/actions/assignDockDoor.ts",
+      "sha256": "eed42638e2a335ed8fb848700d9e060500f9e430ac08207fd3a4bae549d9c00b"
+    },
+    {
+      "path": "sdk/ontology/actions/checkInTrailer.ts",
+      "sha256": "92e295d422a4435da5cfcf90d33fd419488b300b731ea4d42368402264c9d8b5"
+    },
+    {
+      "path": "sdk/ontology/actions/completeDockJob.ts",
+      "sha256": "b475700bb1153569a027d0cbea17520e19208b102cdc8e36a4ad7930ca957f91"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotMission.ts",
+      "sha256": "c3b43f93b5f14ac4726ab602e8efc75fd48c4ec9587b10ecf2e5568ad22691df"
+    },
+    {
+      "path": "sdk/ontology/actions/gateOutTrailer.ts",
+      "sha256": "01fbe287ae913920119abf151aa4813ec27d1a9a1962271808f20e41c1a8c048"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "de900680bd44cca539b9ae8da12a1ed4cc71dfa54e3154ac16e27803136424c5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "15f6a6f28896692f0f47aa5b6b4c883ae12fc588998386615a25c3b326d70a4a"
+    },
+    {
+      "path": "sdk/ontology/objects/DockDoor.ts",
+      "sha256": "542ebf8d91dc3ef96a1673e08a156331378d7e944df3dcd6243fb620e81edf41"
+    },
+    {
+      "path": "sdk/ontology/objects/DockJob.ts",
+      "sha256": "9bf770840bf4f75acf0f68f327e31de29412c98d5abbffb63a25a4f498d72e88"
+    },
+    {
+      "path": "sdk/ontology/objects/GateCheckpoint.ts",
+      "sha256": "84712e20eb6298d548da7c9fc8233034bcc0a48d37d2e418371d65cece6b1176"
+    },
+    {
+      "path": "sdk/ontology/objects/LoadingRobot.ts",
+      "sha256": "50936d18e57daae2964577a2f8fd1336798c9e8531980c413c494a0e437a73a3"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotMission.ts",
+      "sha256": "17eddc5757dc189ed319fee6f17de5a762ca2cbb762280df658108e4c7c1cf87"
+    },
+    {
+      "path": "sdk/ontology/objects/Trailer.ts",
+      "sha256": "7bcb88fa11de8f01ed893a1aa3e485005e237dcfe2455e849d02639bf4d8a72f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
