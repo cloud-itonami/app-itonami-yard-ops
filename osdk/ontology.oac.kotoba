@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yard-ops")
   (:iri-base "https://itonami.cloud/ns/yard-ops#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yard-ops/Trailer
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
-    (:required [:yard-ops/entityId :yard-ops/carrierCode :yard-ops/gateInTimestamp :yard-ops/gateOutTimestamp :yard-ops/isCheckInComplete])
-    (:invariant "A trailer must have a gateInTimestamp before a gateOutTimestamp can be set; isCheckInComplete must be true before any dock door assignment.")
+    (:required [:yard-ops/entityId :yard-ops/carrierCode :yard-ops/gateInTime :yard-ops/gateOutTime])
+    (:invariant "A trailer must have a gateInTime before a gateOutTime can be set; egressPermitted must be true before gate-out is allowed.")
     (:meaning "governs the state transitions of a trailer from gate-in through dock operations to gate-out"))
 
   (class :yard-ops/DockDoor
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
-    (:required [:yard-ops/entityId :yard-ops/doorNumber :yard-ops/isAssigned :yard-ops/assignedTrailerId :yard-ops/lastAssignmentTimestamp])
-    (:invariant "A dock door with isAssigned=true must have exactly one assignedTrailerId; a door cannot be reassigned while an active dock job is in-progres")
-    (:meaning "ensures exclusive assignment of a dock door to a single trailer at any point in time"))
+    (:required [:yard-ops/entityId :yard-ops/doorNumber :yard-ops/isOccupied :yard-ops/lastAssignedTime])
+    (:invariant "isOccupied must be false before a new trailer can be assigned; assigning a trailer sets isOccupied to true.")
+    (:meaning "ensures exclusive assignment of a dock door to a single trailer at any given time"))
 
   (class :yard-ops/DockJob
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
-    (:required [:yard-ops/entityId :yard-ops/jobType :yard-ops/status :yard-ops/startedAt :yard-ops/completedAt :yard-ops/priority])
-    (:invariant "A robot mission can only be dispatched when its parent dock job has status 'in-progress' and the target loading robot has isMissionActive=fa")
-    (:meaning "coordinates the dispatch of robot missions from dock jobs to ensure operational sequencing"))
+    (:required [:yard-ops/entityId :yard-ops/jobStatus :yard-ops/startedAt :yard-ops/completedAt])
+    (:invariant "isOperational must be true and batteryLevel must be above 20.0 before dispatch-robot-mission can succeed.")
+    (:meaning "validates that a robot mission is only dispatched to an operational robot with sufficient battery"))
 
   (class :yard-ops/LoadingRobot
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
-    (:required [:yard-ops/entityId :yard-ops/robotCode :yard-ops/batteryLevel :yard-ops/isMissionActive :yard-ops/lastMaintenanceAt])
-    (:invariant "A trailer must pass through a gate-in checkpoint before any gate-out checkpoint; checkpoints with isOperational=false must reject trailer pa")
-    (:meaning "enforces ordered gate checkpoint traversal for trailer movement through the yard"))
+    (:required [:yard-ops/entityId :yard-ops/robotSerial :yard-ops/batteryLevel :yard-ops/isOperational :yard-ops/lastMaintenanceAt])
+    (:invariant "isVerified must be true on the associated GateCheckpoint before a trailer's gateInTime or gateOutTime is finalized.")
+    (:meaning "enforces that gate checkpoints are verified before trailer state transitions are committed"))
 
   (class :yard-ops/RobotMission
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
     (:required [:yard-ops/entityId :yard-ops/missionStatus :yard-ops/dispatchedAt :yard-ops/completedAt :yard-ops/payloadWeightKg])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A dispatched mission assigned to a loading robot to support a dock job operation."))
+    (:invariant "executionMode must match the mode encoded in the validationDigest before any action on a DomainGovernedArtifact is permitted.")
+    (:meaning "binds the validationDigest to the executionMode to ensure governed artifact integrity"))
 
   (class :yard-ops/GateCheckpoint
     (:extends [:kotoba/Resource])
-    (:implements [:yard-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yard-ops/entityId)
-    (:required [:yard-ops/entityId :yard-ops/checkpointType :yard-ops/checkpointNumber :yard-ops/isOperational :yard-ops/lastInspectionAt])
+    (:required [:yard-ops/entityId :yard-ops/checkpointType :yard-ops/checkpointTime :yard-ops/isVerified])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A gate checkpoint (entry or exit) at the yard facility that controls trailer flow."))
+    (:meaning "A gate entry or exit point that records trailer passage events."))
 
   (relation :yard-ops/trailerAssignedToDockDoor
     (:from :yard-ops/Trailer)
     (:to :yard-ops/DockDoor)
     (:foreign-key :yard-ops/entityId))
 
-  (relation :yard-ops/dockDoorHasDockJob
-    (:from :yard-ops/DockDoor)
+  (relation :yard-ops/dockJobForTrailer
+    (:from :yard-ops/DockJob)
+    (:to :yard-ops/Trailer)
+    (:foreign-key :yard-ops/entityId))
+
+  (relation :yard-ops/robotMissionAssignedToRobot
+    (:from :yard-ops/RobotMission)
+    (:to :yard-ops/LoadingRobot)
+    (:foreign-key :yard-ops/entityId))
+
+  (relation :yard-ops/gateCheckpointForTrailer
+    (:from :yard-ops/GateCheckpoint)
+    (:to :yard-ops/Trailer)
+    (:foreign-key :yard-ops/entityId))
+
+  (relation :yard-ops/robotMissionForDockJob
+    (:from :yard-ops/RobotMission)
     (:to :yard-ops/DockJob)
     (:foreign-key :yard-ops/entityId))
 
-  (relation :yard-ops/dockJobAssignedToRobotMission
-    (:from :yard-ops/DockJob)
-    (:to :yard-ops/RobotMission)
-    (:foreign-key :yard-ops/entityId))
-
-  (relation :yard-ops/robotMissionExecutedByRobot
-    (:from :yard-ops/LoadingRobot)
-    (:to :yard-ops/RobotMission)
-    (:foreign-key :yard-ops/entityId))
-
-  (relation :yard-ops/trailerPassedThroughCheckpoint
+  (cross-relation :yard-ops/yardOpsToRepositoryAnchor
     (:from :yard-ops/Trailer)
-    (:to :yard-ops/GateCheckpoint)
-    (:foreign-key :yard-ops/entityId))
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yard-ops/repositoryAnchorId))
+
+  (cross-relation :yard-ops/yardOpsToCanonicalParent
+    (:from :yard-ops/Trailer)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yard-ops/canonicalTargetId))
 
   (action :yard-ops/check-in-trailer
     (:target :yard-ops/Trailer)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the gate-in event for a trailer, setting the gate-in timestamp and marking check-in as complete."))
+    (:meaning "Records a trailer gate-in event, setting gateInTime and marking the trailer as arrived at the yard."))
 
   (action :yard-ops/assign-dock-door
     (:target :yard-ops/DockDoor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a trailer to a dock door, updating the assignment status and linked trailer reference."))
+    (:meaning "Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime."))
 
   (action :yard-ops/complete-dock-job
     (:target :yard-ops/DockJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a dock job as completed, recording the completion timestamp and updating job status."))
+    (:meaning "Marks a dock job as completed, recording the completedAt timestamp and updating job status."))
 
   (action :yard-ops/dispatch-robot-mission
     (:target :yard-ops/RobotMission)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status."))
+    (:meaning "Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched."))
 
   (action :yard-ops/gate-out-trailer
     (:target :yard-ops/Trailer)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence."))
+    (:meaning "Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status."))
 
 )

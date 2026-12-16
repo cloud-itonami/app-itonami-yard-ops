@@ -18,19 +18,22 @@ import type {
 export namespace LoadingRobot {
   export type PropertyKeys =
     | 'batteryLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMissionActive'
+    | 'isOperational'
     | 'lastMaintenanceAt'
-    | 'robotCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'robotSerial'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly robotMissions: RobotMission.ObjectSet;
+    readonly robotMission: $SingleLinkAccessor<RobotMission>;
   }
 
   export interface Props {
@@ -40,6 +43,12 @@ export namespace LoadingRobot {
      *   display name: 'BatteryLevel'
      */
     readonly batteryLevel: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +82,9 @@ export namespace LoadingRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsMissionActive'
+     *   display name: 'IsOperational'
      */
-    readonly isMissionActive: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace LoadingRobot {
     /**
      *   property status: active
      *
-     *   display name: 'RobotCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly robotCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RobotSerial'
+     */
+    readonly robotSerial: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface LoadingRobot extends $ObjectTypeDefinition {
     strictProps: LoadingRobot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LoadingRobot';
-    description: 'An autonomous loading robot that performs material handling missions within the yard.';
+    description: 'An autonomous loading robot operating within the yard to handle cargo movement.';
     displayName: 'Loading Robot';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface LoadingRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      robotMissions: $ObjectMetadata.Link<RobotMission, true>;
+      robotMission: $ObjectMetadata.Link<RobotMission, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,6 +178,12 @@ export interface LoadingRobot extends $ObjectTypeDefinition {
        *   display name: 'BatteryLevel'
        */
       batteryLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,9 @@ export interface LoadingRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMissionActive'
+       *   display name: 'IsOperational'
        */
-      isMissionActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface LoadingRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RobotCode'
+       *   display name: 'OntologyVerificationState'
        */
-      robotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RobotSerial'
+       */
+      robotSerial: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DockJob } from './DockJob.js';
 import type { LoadingRobot } from './LoadingRobot.js';
+import type { DockJob } from './DockJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +18,7 @@ import type {
 
 export namespace RobotMission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'dispatchedAt'
@@ -26,16 +27,24 @@ export namespace RobotMission {
     | 'executionMode'
     | 'governanceStatus'
     | 'missionStatus'
+    | 'ontologyVerificationState'
     | 'payloadWeightKg'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dockJob: $SingleLinkAccessor<DockJob>;
-    readonly executingRobot: $SingleLinkAccessor<LoadingRobot>;
+    readonly assignedMissions: LoadingRobot.ObjectSet;
+    readonly dockJobMissions: DockJob.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +96,21 @@ export namespace RobotMission {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PayloadWeightKg'
      */
     readonly payloadWeightKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface RobotMission extends $ObjectTypeDefinition {
     strictProps: RobotMission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RobotMission';
-    description: 'A dispatched mission assigned to a loading robot to support a dock job operation.';
+    description: 'A dispatched mission assigning a loading robot to a specific yard task.';
     displayName: 'Robot Mission';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface RobotMission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dockJob: $ObjectMetadata.Link<DockJob, false>;
-      executingRobot: $ObjectMetadata.Link<LoadingRobot, false>;
+      assignedMissions: $ObjectMetadata.Link<LoadingRobot, true>;
+      dockJobMissions: $ObjectMetadata.Link<DockJob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +232,21 @@ export interface RobotMission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PayloadWeightKg'
        */
       payloadWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-dock-door": {
       "apiName": "assign-dock-door",
-      "description": "Assigns a trailer to a dock door, updating the assignment status and linked trailer reference.",
+      "description": "Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime.",
       "displayName": "Assign Dock Door",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "assignedTrailerId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssignedTrailerId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,21 +118,39 @@
             }
           }
         },
-        "isAssigned": {
+        "isOccupied": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAssigned",
+          "displayName": "IsOccupied",
           "required": true,
           "typeClasses": []
         },
-        "lastAssignmentTimestamp": {
+        "lastAssignedTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAssignmentTimestamp",
+          "displayName": "LastAssignedTime",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +178,7 @@
     },
     "check-in-trailer": {
       "apiName": "check-in-trailer",
-      "description": "Records the gate-in event for a trailer, setting the gate-in timestamp and marking check-in as complete.",
+      "description": "Records a trailer gate-in event, setting gateInTime and marking the trailer as arrived at the yard.",
       "displayName": "Check In Trailer",
       "operations": [
         {
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carrierCode": {
           "dataType": {
             "type": "string"
@@ -232,21 +259,21 @@
             }
           }
         },
-        "gateInTimestamp": {
+        "gateInTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GateInTimestamp",
+          "displayName": "GateInTime",
           "required": true,
           "typeClasses": []
         },
-        "gateOutTimestamp": {
+        "gateOutTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GateOutTimestamp",
+          "displayName": "GateOutTime",
           "required": true,
           "typeClasses": []
         },
@@ -285,12 +312,21 @@
             }
           }
         },
-        "isCheckInComplete": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCheckInComplete",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +354,7 @@
     },
     "complete-dock-job": {
       "apiName": "complete-dock-job",
-      "description": "Marks a dock job as completed, recording the completion timestamp and updating job status.",
+      "description": "Marks a dock job as completed, recording the completedAt timestamp and updating job status.",
       "displayName": "Complete Dock Job",
       "operations": [
         {
@@ -327,13 +363,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -425,21 +470,30 @@
             }
           }
         },
-        "jobType": {
+        "jobStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobType",
+          "displayName": "JobStatus",
           "required": true,
           "typeClasses": []
         },
-        "priority": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Priority",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -449,15 +503,6 @@
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +530,7 @@
     },
     "dispatch-robot-mission": {
       "apiName": "dispatch-robot-mission",
-      "description": "Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status.",
+      "description": "Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched.",
       "displayName": "Dispatch Robot Mission",
       "operations": [
         {
@@ -494,6 +539,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,12 +664,30 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "payloadWeightKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "PayloadWeightKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -643,7 +715,7 @@
     },
     "gate-out-trailer": {
       "apiName": "gate-out-trailer",
-      "description": "Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence.",
+      "description": "Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status.",
       "displayName": "Gate Out Trailer",
       "operations": [
         {
@@ -652,6 +724,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carrierCode": {
           "dataType": {
             "type": "string"
@@ -715,21 +796,21 @@
             }
           }
         },
-        "gateInTimestamp": {
+        "gateInTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GateInTimestamp",
+          "displayName": "GateInTime",
           "required": true,
           "typeClasses": []
         },
-        "gateOutTimestamp": {
+        "gateOutTime": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GateOutTimestamp",
+          "displayName": "GateOutTime",
           "required": true,
           "typeClasses": []
         },
@@ -768,12 +849,21 @@
             }
           }
         },
-        "isCheckInComplete": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCheckInComplete",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -802,117 +892,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yard-ops under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DockDoor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -928,21 +1010,13 @@
           "linkTypeRid": "ri.Trailer.trailer-assigned-to-dock-door.DockDoor",
           "objectTypeApiName": "Trailer",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "dockJobs",
-          "cardinality": "MANY",
-          "displayName": "dockJobs",
-          "linkTypeRid": "ri.DockDoor.dock-door-has-dock-job.DockJob",
-          "objectTypeApiName": "DockJob",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "DockDoor",
         "datasources": [],
-        "description": "A physical dock door at the yard facility that can be assigned to a trailer for loading or unloading.",
+        "description": "A physical loading dock door assigned to a trailer for cargo operations.",
         "displayName": "Dock Door",
         "icon": {
           "color": "#2D72D2",
@@ -952,12 +1026,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assignedTrailerId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssignedTrailerId",
-            "rid": "ri.DockDoor.assignedTrailerId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DockDoor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1036,24 +1110,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAssigned": {
+          "isOccupied": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAssigned",
-            "rid": "ri.DockDoor.isAssigned",
+            "displayName": "IsOccupied",
+            "rid": "ri.DockDoor.isOccupied",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAssignmentTimestamp": {
+          "lastAssignedTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAssignmentTimestamp",
-            "rid": "ri.DockDoor.lastAssignmentTimestamp",
+            "displayName": "LastAssignedTime",
+            "rid": "ri.DockDoor.lastAssignedTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DockDoor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DockDoor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1094,7 +1192,7 @@
     "DockJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,19 +1201,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "dockDoor",
-          "cardinality": "ONE",
-          "displayName": "dockDoor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DockDoor.dock-door-has-dock-job.DockJob",
-          "objectTypeApiName": "DockDoor",
+          "apiName": "trailerJobs",
+          "cardinality": "MANY",
+          "displayName": "trailerJobs",
+          "linkTypeRid": "ri.DockJob.dock-job-for-trailer.Trailer",
+          "objectTypeApiName": "Trailer",
           "status": "ACTIVE"
         },
         {
-          "apiName": "robotMissions",
-          "cardinality": "MANY",
-          "displayName": "robotMissions",
-          "linkTypeRid": "ri.DockJob.dock-job-assigned-to-robot-mission.RobotMission",
+          "apiName": "robotMission",
+          "cardinality": "ONE",
+          "displayName": "robotMission",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RobotMission.robot-mission-for-dock-job.DockJob",
           "objectTypeApiName": "RobotMission",
           "status": "ACTIVE"
         }
@@ -1124,7 +1222,7 @@
         "aliases": [],
         "apiName": "DockJob",
         "datasources": [],
-        "description": "A unit of work at a dock door, encompassing loading or unloading operations coordinated with robot missions.",
+        "description": "A work order linking a trailer to a dock door for loading or unloading operations.",
         "displayName": "Dock Job",
         "icon": {
           "color": "#2D72D2",
@@ -1134,6 +1232,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DockJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1206,24 +1316,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobType": {
+          "jobStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobType",
-            "rid": "ri.DockJob.jobType",
+            "displayName": "JobStatus",
+            "rid": "ri.DockJob.jobStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priority": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Priority",
-            "rid": "ri.DockJob.priority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DockJob.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DockJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1236,18 +1358,6 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.DockJob.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.DockJob.status",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1398,7 @@
     "GateCheckpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,11 +1407,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "trailers",
-          "cardinality": "ONE",
-          "displayName": "trailers",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Trailer.trailer-passed-through-checkpoint.GateCheckpoint",
+          "apiName": "trailerCheckpoints",
+          "cardinality": "MANY",
+          "displayName": "trailerCheckpoints",
+          "linkTypeRid": "ri.GateCheckpoint.gate-checkpoint-for-trailer.Trailer",
           "objectTypeApiName": "Trailer",
           "status": "ACTIVE"
         }
@@ -1310,7 +1419,7 @@
         "aliases": [],
         "apiName": "GateCheckpoint",
         "datasources": [],
-        "description": "A gate checkpoint (entry or exit) at the yard facility that controls trailer flow.",
+        "description": "A gate entry or exit point that records trailer passage events.",
         "displayName": "Gate Checkpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1320,12 +1429,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkpointNumber": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CheckpointNumber",
-            "rid": "ri.GateCheckpoint.checkpointNumber",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GateCheckpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkpointTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CheckpointTime",
+            "rid": "ri.GateCheckpoint.checkpointTime",
             "status": {
               "type": "active"
             },
@@ -1404,24 +1525,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.GateCheckpoint.isOperational",
+            "displayName": "IsVerified",
+            "rid": "ri.GateCheckpoint.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspectionAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastInspectionAt",
-            "rid": "ri.GateCheckpoint.lastInspectionAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GateCheckpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GateCheckpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1595,7 @@
     "LoadingRobot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1471,10 +1604,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "robotMissions",
-          "cardinality": "MANY",
-          "displayName": "robotMissions",
-          "linkTypeRid": "ri.LoadingRobot.robot-mission-executed-by-robot.RobotMission",
+          "apiName": "robotMission",
+          "cardinality": "ONE",
+          "displayName": "robotMission",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RobotMission.robot-mission-assigned-to-robot.LoadingRobot",
           "objectTypeApiName": "RobotMission",
           "status": "ACTIVE"
         }
@@ -1483,7 +1617,7 @@
         "aliases": [],
         "apiName": "LoadingRobot",
         "datasources": [],
-        "description": "An autonomous loading robot that performs material handling missions within the yard.",
+        "description": "An autonomous loading robot operating within the yard to handle cargo movement.",
         "displayName": "Loading Robot",
         "icon": {
           "color": "#2D72D2",
@@ -1499,6 +1633,18 @@
             },
             "displayName": "BatteryLevel",
             "rid": "ri.LoadingRobot.batteryLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LoadingRobot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1565,12 +1711,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMissionActive": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMissionActive",
-            "rid": "ri.LoadingRobot.isMissionActive",
+            "displayName": "IsOperational",
+            "rid": "ri.LoadingRobot.isOperational",
             "status": {
               "type": "active"
             },
@@ -1589,12 +1735,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "robotCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RobotCode",
-            "rid": "ri.LoadingRobot.robotCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LoadingRobot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LoadingRobot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "robotSerial": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RobotSerial",
+            "rid": "ri.LoadingRobot.robotSerial",
             "status": {
               "type": "active"
             },
@@ -1635,7 +1805,7 @@
     "RobotMission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1644,21 +1814,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "dockJob",
-          "cardinality": "ONE",
-          "displayName": "dockJob",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DockJob.dock-job-assigned-to-robot-mission.RobotMission",
-          "objectTypeApiName": "DockJob",
+          "apiName": "assignedMissions",
+          "cardinality": "MANY",
+          "displayName": "assignedMissions",
+          "linkTypeRid": "ri.RobotMission.robot-mission-assigned-to-robot.LoadingRobot",
+          "objectTypeApiName": "LoadingRobot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "executingRobot",
-          "cardinality": "ONE",
-          "displayName": "executingRobot",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LoadingRobot.robot-mission-executed-by-robot.RobotMission",
-          "objectTypeApiName": "LoadingRobot",
+          "apiName": "dockJobMissions",
+          "cardinality": "MANY",
+          "displayName": "dockJobMissions",
+          "linkTypeRid": "ri.RobotMission.robot-mission-for-dock-job.DockJob",
+          "objectTypeApiName": "DockJob",
           "status": "ACTIVE"
         }
       ],
@@ -1666,7 +1834,7 @@
         "aliases": [],
         "apiName": "RobotMission",
         "datasources": [],
-        "description": "A dispatched mission assigned to a loading robot to support a dock job operation.",
+        "description": "A dispatched mission assigning a loading robot to a specific yard task.",
         "displayName": "Robot Mission",
         "icon": {
           "color": "#2D72D2",
@@ -1676,6 +1844,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RobotMission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1772,12 +1952,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RobotMission.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "payloadWeightKg": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PayloadWeightKg",
             "rid": "ri.RobotMission.payloadWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RobotMission.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1818,7 +2022,7 @@
     "Trailer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,11 +2039,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "passedCheckpoints",
-          "cardinality": "MANY",
-          "displayName": "passedCheckpoints",
-          "linkTypeRid": "ri.Trailer.trailer-passed-through-checkpoint.GateCheckpoint",
+          "apiName": "dockJob",
+          "cardinality": "ONE",
+          "displayName": "dockJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DockJob.dock-job-for-trailer.Trailer",
+          "objectTypeApiName": "DockJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gateCheckpoint",
+          "cardinality": "ONE",
+          "displayName": "gateCheckpoint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GateCheckpoint.gate-checkpoint-for-trailer.Trailer",
           "objectTypeApiName": "GateCheckpoint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yard-ops-to-repository-anchor.Trailer",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yard-ops-to-canonical-parent.Trailer",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2079,7 @@
         "aliases": [],
         "apiName": "Trailer",
         "datasources": [],
-        "description": "A trailer arriving at or departing from the yard, tracked through gate-in and gate-out checkpoints.",
+        "description": "A freight trailer tracked through the yard from gate-in to gate-out.",
         "displayName": "Trailer",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2089,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Trailer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "carrierCode": {
             "dataType": {
               "type": "string"
@@ -1917,24 +2161,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateInTimestamp": {
+          "gateInTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GateInTimestamp",
-            "rid": "ri.Trailer.gateInTimestamp",
+            "displayName": "GateInTime",
+            "rid": "ri.Trailer.gateInTime",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateOutTimestamp": {
+          "gateOutTime": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "GateOutTimestamp",
-            "rid": "ri.Trailer.gateOutTimestamp",
+            "displayName": "GateOutTime",
+            "rid": "ri.Trailer.gateOutTime",
             "status": {
               "type": "active"
             },
@@ -1953,12 +2197,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCheckInComplete": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCheckInComplete",
-            "rid": "ri.Trailer.isCheckInComplete",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Trailer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Trailer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2251,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yardOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yardOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yard-ops-to-repository-anchor.Trailer",
+          "objectTypeApiName": "Trailer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yardOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yardOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yard-ops-to-canonical-parent.Trailer",
+          "objectTypeApiName": "Trailer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYardOps",
-    "description": "Ontology for gate-in, dock-door, and gate-out coordination at an automated yard, driving loading-robot missions through trailer check-in, door assignment, and dock job completion.",
-    "displayName": "Yard Operations Ontology",
+    "description": "Ontology for gate-in, dock-door, and gate-out coordination of trailers and loading-robot missions at an automated logistics yard.",
+    "displayName": "Yard Operations",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yard-ops-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
