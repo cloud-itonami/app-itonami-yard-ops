@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignDockDoor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedTrailerId: {
-      displayName: 'AssignedTrailerId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,17 +53,29 @@ export namespace assignDockDoor {
       nullable: false;
       type: 'string';
     };
-    isAssigned: {
-      displayName: 'IsAssigned';
+    isOccupied: {
+      displayName: 'IsOccupied';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastAssignmentTimestamp: {
-      displayName: 'LastAssignmentTimestamp';
+    lastAssignedTime: {
+      displayName: 'LastAssignedTime';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,10 @@ export namespace assignDockDoor {
   };
 
   /**
-   * Assigns a trailer to a dock door, updating the assignment status and linked trailer reference.
+   * Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime.
    */
   export interface Params {
-    readonly assignedTrailerId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +109,13 @@ export namespace assignDockDoor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAssigned: ActionParam.PrimitiveType<'boolean'>;
+    readonly isOccupied: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastAssignmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastAssignedTime: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace assignDockDoor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a trailer to a dock door, updating the assignment status and linked trailer reference.
+     * Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignDockDoor.Params,
@@ -124,28 +140,30 @@ export namespace assignDockDoor {
 }
 
 /**
- * Assigns a trailer to a dock door, updating the assignment status and linked trailer reference.
+ * Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assignedTrailerId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} doorNumber
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAssigned
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssignmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} isOccupied
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastAssignedTime
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignDockDoor extends ActionDefinition<assignDockDoor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignDockDoor';
-    description: 'Assigns a trailer to a dock door, updating the assignment status and linked trailer reference.';
+    description: 'Assigns a trailer to a specific dock door, updating occupancy status and lastAssignedTime.';
     displayName: 'Assign Dock Door';
     modifiedEntities: {
       DockDoor: {

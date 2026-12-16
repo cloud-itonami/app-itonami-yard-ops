@@ -17,29 +17,37 @@ import type {
 
 export namespace GateCheckpoint {
   export type PropertyKeys =
-    | 'checkpointNumber'
+    | 'canonicalTargetId'
+    | 'checkpointTime'
     | 'checkpointType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastInspectionAt'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trailers: $SingleLinkAccessor<Trailer>;
+    readonly trailerCheckpoints: Trailer.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkpointNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckpointTime'
+     */
+    readonly checkpointTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +87,21 @@ export namespace GateCheckpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'IsVerified'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface GateCheckpoint extends $ObjectTypeDefinition {
     strictProps: GateCheckpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GateCheckpoint';
-    description: 'A gate checkpoint (entry or exit) at the yard facility that controls trailer flow.';
+    description: 'A gate entry or exit point that records trailer passage events.';
     displayName: 'Gate Checkpoint';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface GateCheckpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trailers: $ObjectMetadata.Link<Trailer, false>;
+      trailerCheckpoints: $ObjectMetadata.Link<Trailer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +168,15 @@ export interface GateCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      checkpointNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckpointTime'
+       */
+      checkpointTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +216,21 @@ export interface GateCheckpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'IsVerified'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

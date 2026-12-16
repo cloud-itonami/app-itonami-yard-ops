@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DockDoor } from './DockDoor.js';
+import type { Trailer } from './Trailer.js';
 import type { RobotMission } from './RobotMission.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +18,32 @@ import type {
 
 export namespace DockJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobType'
-    | 'priority'
+    | 'jobStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dockDoor: $SingleLinkAccessor<DockDoor>;
-    readonly robotMissions: RobotMission.ObjectSet;
+    readonly robotMission: $SingleLinkAccessor<RobotMission>;
+    readonly trailerJobs: Trailer.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +83,27 @@ export namespace DockJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobType'
+     *   display name: 'JobStatus'
      */
-    readonly jobType: $PropType['string'] | undefined;
+    readonly jobStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface DockJob extends $ObjectTypeDefinition {
     strictProps: DockJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DockJob';
-    description: 'A unit of work at a dock door, encompassing loading or unloading operations coordinated with robot missions.';
+    description: 'A work order linking a trailer to a dock door for loading or unloading operations.';
     displayName: 'Dock Job';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface DockJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dockDoor: $ObjectMetadata.Link<DockDoor, false>;
-      robotMissions: $ObjectMetadata.Link<RobotMission, true>;
+      robotMission: $ObjectMetadata.Link<RobotMission, false>;
+      trailerJobs: $ObjectMetadata.Link<Trailer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +213,27 @@ export interface DockJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobType'
+       *   display name: 'JobStatus'
        */
-      jobType: $PropertyDef<'string', 'nullable', 'single'>;
+      jobStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

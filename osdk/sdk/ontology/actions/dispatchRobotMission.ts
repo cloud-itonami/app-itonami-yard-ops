@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchRobotMission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -59,11 +65,23 @@ export namespace dispatchRobotMission {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     payloadWeightKg: {
       displayName: 'PayloadWeightKg';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace dispatchRobotMission {
   };
 
   /**
-   * Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status.
+   * Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,7 +119,11 @@ export namespace dispatchRobotMission {
 
     readonly missionStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly payloadWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace dispatchRobotMission {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status.
+     * Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchRobotMission.Params,
@@ -124,12 +148,13 @@ export namespace dispatchRobotMission {
 }
 
 /**
- * Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status.
+ * Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
@@ -138,14 +163,16 @@ export namespace dispatchRobotMission {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} missionStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} [payloadWeightKg]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchRobotMission extends ActionDefinition<dispatchRobotMission.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchRobotMission';
-    description: 'Dispatches a robot mission to a loading robot, setting the dispatch timestamp and mission status.';
+    description: 'Dispatches a robot mission to a loading robot, setting dispatchedAt and mission status to dispatched.';
     displayName: 'Dispatch Robot Mission';
     modifiedEntities: {
       RobotMission: {

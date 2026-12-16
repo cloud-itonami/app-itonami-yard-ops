@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace gateOutTrailer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     carrierCode: {
       displayName: 'CarrierCode';
       multiplicity: false;
@@ -41,14 +47,14 @@ export namespace gateOutTrailer {
       nullable: false;
       type: 'string';
     };
-    gateInTimestamp: {
-      displayName: 'GateInTimestamp';
+    gateInTime: {
+      displayName: 'GateInTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    gateOutTimestamp: {
-      displayName: 'GateOutTimestamp';
+    gateOutTime: {
+      displayName: 'GateOutTime';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,11 +65,17 @@ export namespace gateOutTrailer {
       nullable: false;
       type: 'string';
     };
-    isCheckInComplete: {
-      displayName: 'IsCheckInComplete';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,11 @@ export namespace gateOutTrailer {
   };
 
   /**
-   * Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence.
+   * Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly carrierCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -93,13 +107,15 @@ export namespace gateOutTrailer {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateInTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly gateInTime: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly gateOutTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly gateOutTime: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCheckInComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace gateOutTrailer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence.
+     * Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: gateOutTrailer.Params,
@@ -124,28 +140,30 @@ export namespace gateOutTrailer {
 }
 
 /**
- * Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence.
+ * Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} carrierCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} gateInTimestamp
- * @param {ActionParam.PrimitiveType<"timestamp">} gateOutTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} gateInTime
+ * @param {ActionParam.PrimitiveType<"timestamp">} gateOutTime
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCheckInComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface gateOutTrailer extends ActionDefinition<gateOutTrailer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'gateOutTrailer';
-    description: 'Records the gate-out event for a trailer, setting the gate-out timestamp to finalize yard presence.';
+    description: 'Records a trailer gate-out event, setting gateOutTime and updating egressPermitted status.';
     displayName: 'Gate Out Trailer';
     modifiedEntities: {
       Trailer: {

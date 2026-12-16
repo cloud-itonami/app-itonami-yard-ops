@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DockDoor } from './DockDoor.js';
+import type { DockJob } from './DockJob.js';
 import type { GateCheckpoint } from './GateCheckpoint.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +21,35 @@ import type {
 
 export namespace Trailer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'carrierCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gateInTimestamp'
-    | 'gateOutTimestamp'
+    | 'gateInTime'
+    | 'gateOutTime'
     | 'governanceStatus'
-    | 'isCheckInComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assignedDockDoors: DockDoor.ObjectSet;
-    readonly passedCheckpoints: GateCheckpoint.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dockJob: $SingleLinkAccessor<DockJob>;
+    readonly gateCheckpoint: $SingleLinkAccessor<GateCheckpoint>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +83,15 @@ export namespace Trailer {
     /**
      *   property status: active
      *
-     *   display name: 'GateInTimestamp'
+     *   display name: 'GateInTime'
      */
-    readonly gateInTimestamp: $PropType['timestamp'] | undefined;
+    readonly gateInTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateOutTimestamp'
+     *   display name: 'GateOutTime'
      */
-    readonly gateOutTimestamp: $PropType['timestamp'] | undefined;
+    readonly gateOutTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +101,15 @@ export namespace Trailer {
     /**
      *   property status: active
      *
-     *   display name: 'IsCheckInComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCheckInComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +152,7 @@ export interface Trailer extends $ObjectTypeDefinition {
     strictProps: Trailer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Trailer';
-    description: 'A trailer arriving at or departing from the yard, tracked through gate-in and gate-out checkpoints.';
+    description: 'A freight trailer tracked through the yard from gate-in to gate-out.';
     displayName: 'Trailer';
     icon: {
       type: 'blueprint';
@@ -141,19 +161,28 @@ export interface Trailer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assignedDockDoors: $ObjectMetadata.Link<DockDoor, true>;
-      passedCheckpoints: $ObjectMetadata.Link<GateCheckpoint, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dockJob: $ObjectMetadata.Link<DockJob, false>;
+      gateCheckpoint: $ObjectMetadata.Link<GateCheckpoint, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +216,15 @@ export interface Trailer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateInTimestamp'
+       *   display name: 'GateInTime'
        */
-      gateInTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      gateInTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateOutTimestamp'
+       *   display name: 'GateOutTime'
        */
-      gateOutTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      gateOutTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +234,15 @@ export interface Trailer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCheckInComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      isCheckInComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

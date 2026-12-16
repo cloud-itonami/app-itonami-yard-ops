@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Trailer } from './Trailer.js';
-import type { DockJob } from './DockJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,31 @@ import type {
 
 export namespace DockDoor {
   export type PropertyKeys =
-    | 'assignedTrailerId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'doorNumber'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAssigned'
-    | 'lastAssignmentTimestamp'
+    | 'isOccupied'
+    | 'lastAssignedTime'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assignedTrailers: $SingleLinkAccessor<Trailer>;
-    readonly dockJobs: DockJob.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedTrailerId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedTrailerId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +81,27 @@ export namespace DockDoor {
     /**
      *   property status: active
      *
-     *   display name: 'IsAssigned'
+     *   display name: 'IsOccupied'
      */
-    readonly isAssigned: $PropType['boolean'] | undefined;
+    readonly isOccupied: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAssignmentTimestamp'
+     *   display name: 'LastAssignedTime'
      */
-    readonly lastAssignmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastAssignedTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +144,7 @@ export interface DockDoor extends $ObjectTypeDefinition {
     strictProps: DockDoor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DockDoor';
-    description: 'A physical dock door at the yard facility that can be assigned to a trailer for loading or unloading.';
+    description: 'A physical loading dock door assigned to a trailer for cargo operations.';
     displayName: 'Dock Door';
     icon: {
       type: 'blueprint';
@@ -141,14 +153,13 @@ export interface DockDoor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assignedTrailers: $ObjectMetadata.Link<Trailer, false>;
-      dockJobs: $ObjectMetadata.Link<DockJob, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +168,9 @@ export interface DockDoor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedTrailerId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedTrailerId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +210,27 @@ export interface DockDoor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAssigned'
+       *   display name: 'IsOccupied'
        */
-      isAssigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOccupied: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAssignmentTimestamp'
+       *   display name: 'LastAssignedTime'
        */
-      lastAssignmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAssignedTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
